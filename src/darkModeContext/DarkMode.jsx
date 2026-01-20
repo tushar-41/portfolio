@@ -7,30 +7,38 @@ export const useDarkMode = () => useContext(DarkModeContext);
 
 const DarkModeProvider = ({ children }) => {
   const [dark, setDark] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    if (localStorage.getItem("token")) {
-      const theme = localStorage.getItem("token");
-      document.querySelector("html").classList.add(theme);
-      return;
+    const storedTheme = localStorage.getItem("theme");
+
+    if (storedTheme !== null) {
+      const isDark = storedTheme === "true";
+      setDark(isDark);
+      document.documentElement.classList.toggle("dark", isDark);
+    } else {
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      ).matches;
+
+      setDark(prefersDark);
+      document.documentElement.classList.toggle("dark", prefersDark);
+      localStorage.setItem("theme", prefersDark);
     }
-    const isDarkMode = window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    ).matches;
-    if (isDarkMode) {
-      document.querySelector("html").classList.add("dark");
-    }
-    return () => document.querySelector("html").classList.remove("dark");
+
+    setMounted(true);
   }, []);
 
   const toggleDarkMode = () => {
     setDark((prev) => {
-      const newTheme = !prev;
-      document.querySelector("html").classList.toggle("dark", newTheme);
-      localStorage.setItem("theme", newTheme);
-      return newTheme;
+      const next = !prev;
+      document.documentElement.classList.toggle("dark", next);
+      localStorage.setItem("theme", next);
+      return next;
     });
   };
+
+  if (!mounted) return null; //avoids hydration mismatch
 
   return (
     <DarkModeContext.Provider value={{ dark, toggleDarkMode }}>
