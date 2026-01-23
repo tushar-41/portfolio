@@ -13,7 +13,6 @@ const page = () => {
 
   return (
     <div className="h-screen w-full bg-black flex items-center justify-center">
-      <Navbar key={Math.random()} />
       <div className="flex items-center justify-center gap-10 ">
         {navItems.map((item, idx) => (
           <Button

@@ -22,7 +22,7 @@ const Navbar = () => {
       initial={{ opacity: 0, scale: 0.5 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ scale: 0.95 }}
-      className="realtive h-auto w-[55%] fixed top-8 z-20 border border-neutral-700 rounded-full bg-white text-black/50 backdrop-blur-lg text-2xl dark:bg-black/50 font-serif py-2 dark:border-white/30 dark:border-1"
+      className="realtive h-auto w-[95%] sm:w-[80%] md:w-[60%] lg:w-[55%] left-1/2 -translate-x-1/2  center fixed top-8 z-20 border border-neutral-700 rounded-full bg-white text-black/50 backdrop-blur-lg text-2xl dark:bg-black/50 font-serif py-2 dark:border-white/30 dark:border-1"
     >
       <div className="flex items-center gap-5 px-2">
         <img
