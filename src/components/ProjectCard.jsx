@@ -2,8 +2,9 @@ import Link from "next/link";
 import React from "react";
 import { Button } from "./ui/button";
 import TechUsed from "./techUsed";
+import Image from "next/image";
 
-const ProjectCard = ({ name, description, techStack }) => {
+const ProjectCard = ({ name, description }) => {
   return (
     <div
       className="
@@ -16,23 +17,22 @@ const ProjectCard = ({ name, description, techStack }) => {
       {/* Image Section */}
       <div
         className="
-          h-40 w-full rounded-lg
+          h-auto w-full rounded-lg
           bg-neutral-200 dark:bg-neutral-800
-          overflow-hidden
+          overflow-hidden hover:-translate-y-1 duration-500 transition-all
         "
       >
-        <div
-          className="
-            h-full w-full
-            bg-gradient-to-br from-cyan-400/30 to-blue-500/30
-            transition-transform duration-300
-            group-hover:scale-110
-          "
+        <Image
+          src="/wisemoney.png"
+          alt="Logo"
+          width="400"
+          height="300"
+          className="hover:scale-105 transition-all duration-300 border-2 border-neutral-400 rounded-xl"
         />
       </div>
 
       {/* Content */}
-      <div className="mt-4 space-y-2">
+      <div className="mt-4 space-y-4">
         <h1 className="text-sm font-semibold text-neutral-700 dark:text-white">
           {name}
         </h1>
@@ -42,7 +42,7 @@ const ProjectCard = ({ name, description, techStack }) => {
         </p>
       </div>
       {/* Tech used */}
-      <div className="flex flex-wrap gap-2 my-2">
+      <div className="flex flex-wrap gap-2 my-4">
         <TechUsed tech={"Node.js"} />
         <TechUsed tech={"JavaScript"} />
         <TechUsed tech={"Express.Js"} />
@@ -52,7 +52,7 @@ const ProjectCard = ({ name, description, techStack }) => {
       </div>
 
       {/* Buttons */}
-      <div className="flex gap-3">
+      <div className="flex gap-3 mt-10">
         <Link href="https://github.com/tushar-41" target="_blank">
           <Button
             className="
