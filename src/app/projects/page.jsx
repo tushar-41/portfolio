@@ -42,9 +42,7 @@ const page = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-zinc-900 text-white flex flex-col items-center">
-      <Navbar />
-    </div>
+    <div className="min-h-screen bg-zinc-900 text-white flex flex-col items-center"></div>
   );
 };
 
