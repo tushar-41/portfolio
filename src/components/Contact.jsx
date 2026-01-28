@@ -40,7 +40,9 @@ const Contact = () => {
           })}
         </div>
 
-        <div></div>
+        <div className="text-2xl bold text-black dark:text-white mt-2 tracking-tight pl-2">
+          Leave a message
+        </div>
       </div>
     </div>
   );
