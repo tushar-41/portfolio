@@ -1,8 +1,4 @@
-"use client";
-import React, { useEffect, useState } from "react";
-import * as motion from "motion/react-client";
 import { DockDemo } from "@/components/Dock-bottom";
-import Navbar from "@/components/Navbar";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import About from "@/components/About";
@@ -18,11 +14,11 @@ const MainPage = () => {
         <Projects />
       </section>
       <section className="min-w-3xl" id="skills">
-        <h1 className="text-5xl font-bold">Skills</h1>
+        <h1 className="text-4xl font-serif">Skills</h1>
         <Skills />
       </section>
       <section className="min-w-3xl" id="skills">
-        <h1 className="text-5xl font-bold tracking-tight">How to connect ?</h1>
+        <h1 className="text-4xl font-serif tracking-tight">How to connect ?</h1>
         <Contact />
       </section>
       <section className="h-50" id="contact"></section>

@@ -10,7 +10,7 @@ const TechUsed = ({ tech, id }) => {
         x: 10 + id,
         opacity: 0,
       }}
-      whileInView={{
+      animate={{
         x: 0,
         opacity: 1,
       }}
@@ -21,8 +21,8 @@ const TechUsed = ({ tech, id }) => {
       exit={{
         opacity: 0,
       }}
-      className="border-1 border-dashed h-auto rounded-md px-2 py-1 w-auto dark:bg-black/30 text-zinc-400 text-shadow-white text-xs
-    dark:hover:bg-white/10 transform bg-white hover:cursor-pointer"
+      className="border-1 border-black/70 dark:border-white/50 border-dashed h-auto rounded-md px-2 py-1 w-auto dark:bg-black/30 text-stone-500 text-shadow-white text-sm
+    dark:hover:bg-white hover:text-stone-700 transform bg-white hover:cursor-pointer"
     >
       {tech}
     </motion.div>

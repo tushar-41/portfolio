@@ -7,7 +7,7 @@ const Contact = () => {
   const [inputVal, setInputval] = useState("");
 
   return (
-    <div className="h-[60vh] w-auto bg-black/30 border-1 border-white/30 mt-5 rounded-sm">
+    <div className="h-[60vh] w-auto bg-transparent border-1 border-black/30 dark:border-white/30 mt-5 rounded-sm">
       {/* Input Box for the message */}
       <div className="p-2 h-auto w-auto flex-col justify-center items-center">
         <h3 className="text-[20px] font-normal dark:text-white text-black ml-3">
@@ -25,6 +25,7 @@ const Contact = () => {
             onClick={() => setInputval("")}
           />
         </div>
+        <div className="h-70 w-full bg-transparent relative"></div>
         {/* Email and socails */}
         <h3 className="text-[20px] font-normal dark:text-white text-black ml-3 py-2">
           Socials
@@ -38,10 +39,6 @@ const Contact = () => {
               </Link>
             );
           })}
-        </div>
-
-        <div className="text-2xl bold text-black dark:text-white mt-2 tracking-tight pl-2">
-          Leave a message
         </div>
       </div>
     </div>

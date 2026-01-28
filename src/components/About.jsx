@@ -19,15 +19,15 @@ const About = () => {
         </div>
       </div>
       <div className="max-w-3xl">
-        <h1 className="text-5xl text-black/50 dark:text-white font-bold">
+        <h1 className="text-4xl text-black dark:text-white font-serif">
           About
         </h1>
         <p className="text-[16px] dark:text-zinc-400 w-full mt-3">
           Hi, I'm Tushar <br />A 3yr student , Learning from solo building and
           seeking for any internship chances developing skills in Modern
           framework by building projects and learning new thing daily so if you
-          want to hustle and build along with me{" "}
-          <span className="dark:text-white/70 ml-3 hover:text-black/90 dark:hover:text-white hover:cursor-pointer text-black/50">
+          want to hustle and build along with me.
+          <span className=" ml-3 animate-pulse underline dark:hover:text-white dark:text-white/30 hover:cursor-pointer text-black">
             Let's talk
           </span>
         </p>
