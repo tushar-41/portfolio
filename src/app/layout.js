@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import "./globals.css";
 import DarkModeProvider from "@/darkModeContext/DarkMode";
 import { Manrope } from "next/font/google";
+import Footer from "@/components/Footer";
 
 const manrope = Manrope({ subsets: ["latin"], weight: ["400", "600", "700"] });
 
@@ -17,6 +18,7 @@ export default function RootLayout({ children }) {
         <DarkModeProvider>
           <Navbar />
           {children}
+          <Footer />
         </DarkModeProvider>
       </body>
     </html>

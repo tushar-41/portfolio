@@ -1,50 +1,83 @@
 import Link from "next/link";
+import Image from "next/image";
 import React from "react";
+import { ExternalLink, Github } from "lucide-react";
 
 const page = () => {
   return (
-    <div className="min-h-screen text-white flex flex-col items-center max-w-3xl mx-auto">
+    <div className="min-h-screen flex flex-col items-center max-w-3xl mx-auto px-4">
       <h1 className="text-4xl text-black/40 dark:text-stone-400 leading-1 font-manrope-400 w-full mt-40">
         Projects
       </h1>
 
-      <div className="grid grid-cols-2 gap-2 mt-10 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 w-full mb-10">
         {projects.map((project, idx) => {
-          const { url, name, description, tech } = project;
+          const { url, name, description, tech, github, image } = project;
 
           return (
             <div
               key={idx}
-              className="h-60 w-90 border border-white/20 rounded-lg hover:scale-105 duration-300 transition-all py-4 px-2 hover:outline hover:outline-gray-500 hover:outline-offset-4"
+              className="group relative bg-gradient-to-br from-transparent via-black/5 to-transparent dark:from-transparent dark:via-white/5 dark:to-transparent border border-black/20 dark:border-white/20 rounded-2xl overflow-hidden hover:scale-[1.02] duration-300 transition-all backdrop-blur-sm"
             >
-              {/* Title */}
-              <h3 className="text-sm p-2 bg-stone-600/80 text-white border border-gray-600/60 rounded-xl w-fit">
-                {name}
-              </h3>
-
-              {/* Description */}
-              <p className="mt-3 text-xs text-white/70 leading-relaxed">
-                {description}
-              </p>
-
-              {/* Tech Stack */}
-              <div className="mt-4 flex flex-wrap gap-2">
-                {tech.map((t, i) => (
-                  <span
-                    key={i}
-                    className="text-[10px] px-2 py-1 rounded-full border border-white/20 bg-white/10 text-white/80"
-                  >
-                    {t}
-                  </span>
-                ))}
+              {/* Project Image */}
+              <div className="relative w-full h-48 overflow-hidden bg-black/5 dark:bg-white/5">
+                <Image
+                  src={image}
+                  alt={name}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               </div>
 
-              {/* Link */}
-              <Link href={url} className="flex gap-1 mt-5">
-                <h4 className="text-xs text-white underline underline-offset-4">
-                  Visit {name}
-                </h4>
-              </Link>
+              {/* Content */}
+              <div className="p-6 space-y-4">
+                {/* Title */}
+                <h3 className="text-xl font-bold text-black dark:text-white">
+                  {name}
+                </h3>
+
+                {/* Description */}
+                <p className="text-sm text-black/60 dark:text-white/60 leading-relaxed">
+                  {description}
+                </p>
+
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-2">
+                  {tech.map((t, i) => (
+                    <span
+                      key={i}
+                      className="text-xs px-3 py-1 rounded-full border border-black/20 dark:border-white/20 bg-black/5 dark:bg-white/5 text-black/70 dark:text-white/70"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Links */}
+                <div className="flex gap-3 pt-2">
+                  {github && (
+                    <Link
+                      href={github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 px-4 py-2 rounded-full border border-black/20 dark:border-white/20 bg-black/5 dark:bg-white/5 text-black dark:text-white text-sm hover:bg-black/10 dark:hover:bg-white/10 transition-all"
+                    >
+                      <Github className="size-4" />
+                      Code
+                    </Link>
+                  )}
+                  <Link
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-4 py-2 rounded-full bg-black dark:bg-white text-white dark:text-black text-sm hover:scale-105 transition-all"
+                  >
+                    <ExternalLink className="size-4" />
+                    Live Demo
+                  </Link>
+                </div>
+              </div>
             </div>
           );
         })}
@@ -59,36 +92,55 @@ const projects = [
   {
     name: "WiseMoney",
     url: "https://wisemoney.vercel.app",
+    github: "https://github.com/tushar-41/wisemoney",
+    image: "/wisemoney.png",
     description:
-      "A personal finance app to manage expenses, track income, and view spending insights with a clean UI.",
-    tech: ["React", "Tailwind", "API", "Charts"],
+      "A real-time expense sharing platform that allows users to track, split, and settle shared expenses across groups with instant balance updates and activity tracking.",
+    tech: ["Next.js", "Convex", "Clerk", "Tailwind CSS"],
   },
   {
-    name: "Cozysphere",
-    url: "https://cozysphere.onrender.app",
+    name: "SmartCreate",
+    url: "https://smartcreate.vercel.app",
+    github: "https://github.com/tushar-41/smartcreate",
+    image: "/smartcreate.png",
     description:
-      "A modern platform focused on smooth UI and interactive components for a better user experience.",
-    tech: ["MERN", "MongoDB", "Express", "UI/UX"],
+      "An AI-powered CMS platform enabling creators to write, edit, publish, and manage rich content with AI-assisted editing, real-time data storage, and optimized media delivery.",
+    tech: [
+      "Next.js",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "Convex",
+      "ImageKit",
+      "Clerk",
+      "AI APIs",
+    ],
   },
   {
-    name: "Elite College",
+    name: "EliteCollege",
     url: "https://elitecollege.vercel.app",
+    github: "https://github.com/tushar-41/elitecollege",
+    image: "/elitecollege.png",
     description:
-      "A college website with modern layout, navigation, and responsive design for students and staff.",
-    tech: ["Next.js", "Tailwind", "Responsive UI"],
+      "A student-focused platform that ranks IPU colleges based on structured public data, helping students compare institutions using filters and ranking logic.",
+    tech: ["Next.js", "Tailwind CSS", "Vercel"],
+  },
+
+  {
+    name: "Tic-Tac-Toe",
+    url: "https://tic-tac-toe-gold-two.vercel.app/",
+    github: "https://github.com/tushar-41/tic-tac-toe",
+    image: "/ttt.png",
+    description:
+      "A classic tic-tac-toe game with an intuitive interface, smooth animations, and intelligent AI opponent. Perfect for quick gaming sessions and learning game logic.",
+    tech: ["React", "JavaScript", "CSS3", "Game Logic"],
   },
   {
-    name: "Currency Converter",
-    url: "#",
+    name: "Stone Paper Scissors",
+    url: "https://sps-blond.vercel.app/",
+    github: "https://github.com/tushar-41/stone-paper-scissors",
+    image: "/sps.png",
     description:
-      "A currency conversion tool using live exchange rates to convert between multiple currencies instantly.",
-    tech: ["JavaScript", "API", "React"],
-  },
-  {
-    name: "Stone Paper scissors",
-    url: "#",
-    description:
-      "A fun mini-game built with simple logic, smooth animations, and interactive gameplay.",
-    tech: ["JavaScript", "Game Logic", "DOM"],
+      "An interactive stone-paper-scissors game with engaging animations, score tracking, and multiplayer support. Built with vanilla JavaScript for fun and learning.",
+    tech: ["JavaScript", "HTML5", "CSS3", "DOM"],
   },
 ];

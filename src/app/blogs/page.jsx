@@ -2,7 +2,7 @@ import React from "react";
 
 const page = () => {
   return (
-    <div className="max-w-3xl mx-auto mt-30">
+    <div className="max-w-3xl mx-auto mt-30 min-h-screen">
       <h1 className="font-serif text-4xl tracking-tight text-center mr-20 dark:text-white text-black">
         All Blogs
       </h1>

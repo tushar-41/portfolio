@@ -37,7 +37,7 @@ const ProjectCard = ({
       {/* Image Section with Overlay */}
       <div className="relative h-56 w-full overflow-hidden bg-black/5 dark:bg-white/5">
         <Image
-          src={image || "/wisemoney.png"}
+          src={image}
           alt={name}
           fill
           className="object-cover transition-transform duration-700 group-hover:scale-110"

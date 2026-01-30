@@ -1,6 +1,8 @@
 import React from "react";
 import ProjectCard from "./ProjectCard";
 import { Code2, ExternalLinkIcon, Sparkles } from "lucide-react";
+import { Button } from "./ui/button";
+import Link from "next/link";
 
 const Projects = () => {
   return (
@@ -8,7 +10,6 @@ const Projects = () => {
       {/* Header Section */}
       <div className="bg-gradient-to-br from-transparent via-black/5 to-transparent dark:from-transparent dark:via-white/5 dark:to-transparent border border-black/20 dark:border-white/20 rounded-2xl p-8 backdrop-blur-sm">
         <div className="flex items-center gap-3 mb-3">
-          <Code2 className="size-7 text-black dark:text-white" />
           <h1 className="text-4xl font-bold bg-gradient-to-r from-black to-black/60 dark:from-white dark:to-white/60 bg-clip-text text-transparent">
             Projects
           </h1>
@@ -23,64 +24,57 @@ const Projects = () => {
       {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <ProjectCard
-          name="Cozysphere"
-          description="An Airbnb-inspired platform for booking and listing properties. Features real-time availability, user authentication, and interactive maps for travelers to find their perfect stay."
+          name="WiseMoney"
+          description="A real-time expense sharing platform that allows users to track, split, and settle shared expenses across groups with instant balance updates and activity tracking."
           image="/wisemoney.png"
-          github="https://github.com/tushar-41"
-          live="#"
-          techs={["Next.js", "MongoDB", "Tailwind CSS", "Mapbox"]}
+          github="https://github.com/your-username/wisemoney"
+          live="https://wisemoney.live"
+          techs={["Next.js", "Convex", "Clerk", "Tailwind CSS"]}
           featured={true}
         />
 
         <ProjectCard
-          name="Wise Money"
-          description="A real-time expense tracking application built with Next.js and Convex. Track your spending habits, set budgets, and gain insights into your financial health with beautiful visualizations."
-          image="/wisemoney.png"
-          github="https://github.com/tushar-41"
-          live="#"
-          techs={["Next.js", "Convex", "TypeScript", "Chart.js"]}
+          name="SmartCreate"
+          description="An AI-powered CMS platform enabling creators to write, edit, publish, and manage rich content with AI-assisted editing, real-time data storage, and optimized media delivery."
+          image="/smartcreate.png"
+          github="https://github.com/your-username/smartcreate"
+          live="https://smartcreate.live"
+          techs={[
+            "Next.js",
+            "Tailwind CSS",
+            "Shadcn UI",
+            "Convex",
+            "ImageKit",
+            "Clerk",
+            "AI APIs",
+          ]}
         />
 
         <ProjectCard
-          name="TTT"
-          description="An interactive gaming website designed for relaxation and fun. Take a break from work with engaging mini-games and challenges. Perfect for unwinding after a long day."
-          image="/wisemoney.png"
-          github="https://github.com/tushar-41"
-          live="#"
-          techs={["React", "JavaScript", "CSS3", "Framer Motion"]}
+          name="EliteCollege"
+          description="A student-focused platform that ranks IPU colleges based on structured public data, helping students compare institutions using filters and ranking logic."
+          image="/elitecollege.png"
+          github="https://github.com/your-username/elitecollege"
+          live="https://elitecollege.live"
+          techs={["Next.js", "Tailwind CSS", "Vercel"]}
         />
+      </div>
 
-        <ProjectCard
-          name="Agentix"
-          description="Intelligent automation platform that streamlines your daily workflow. Automate email responses, schedule management, and routine tasks to boost productivity and save time."
-          image="/wisemoney.png"
-          github="https://github.com/tushar-41"
-          live="#"
-          techs={["Node.js", "OpenAI", "Express", "PostgreSQL"]}
-        />
-
-        <ProjectCard
-          name="TradeX"
-          description="Real-time stock trading platform with live market data, advanced charting tools, and portfolio management. Built for traders who need fast, reliable, and intuitive trading experience."
-          image="/wisemoney.png"
-          github="https://github.com/tushar-41"
-          live="#"
-          techs={["React", "WebSocket", "D3.js", "Redis"]}
-        />
-
-        <ProjectCard
-          name="FlowX"
-          description="Business process automation platform that helps companies streamline operations. Create custom workflows, integrate with existing tools, and automate repetitive business tasks effortlessly."
-          image="/wisemoney.png"
-          github="https://github.com/tushar-41"
-          live="#"
-          techs={["Next.js", "Prisma", "Stripe", "Zapier API"]}
-        />
+      {/* Load more projects */}
+      <div className="text-center">
+        <Link href={"/projects"}>
+          <Button
+            className={
+              "text-sm text-black dark:text-white hover:cursor-pointer font-serif border-1 border-solid bg-gradient-to-br from-white/80 via-black/30 to-white dark:bg-gradient-to-br dark:from-black dark:via-white/30 dark:to-black/50"
+            }
+          >
+            Load more..
+          </Button>
+        </Link>
       </div>
 
       {/* Footer CTA */}
       <div className="bg-gradient-to-br from-transparent via-black/5 to-transparent dark:from-transparent dark:via-white/5 dark:to-transparent border border-black/20 dark:border-white/20 rounded-2xl p-8 text-center backdrop-blur-sm">
-        <Sparkles className="size-8 mx-auto mb-4 text-black dark:text-white" />
         <h3 className="text-2xl font-bold text-black dark:text-white mb-2">
           Want to see more?
         </h3>
