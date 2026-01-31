@@ -9,7 +9,7 @@ const Contact = () => {
 
   const handleSend = () => {
     if (inputVal.trim()) {
-      // Add your send logic here
+      //add send logic later store in db to persist and show on the webpage
       console.log("Message:", inputVal);
       setInputval("");
     }
@@ -93,7 +93,7 @@ const Contact = () => {
         <p className="text-sm text-center text-black/60 dark:text-white/60">
           Prefer email?{" "}
           <a
-            href="mailto:tusharkmr4126@gmail.com"
+            href="https://mail.google.com/mail/u/0/?fs=1&to=tusharkmr4126@gmail.com&tf=cm"
             className="font-medium text-black dark:text-white underline underline-offset-2 hover:no-underline transition-all"
           >
             tusharkmr4126@gmail.com
@@ -120,7 +120,7 @@ const socials = [
   {
     name: "Email",
     icon: Mail,
-    slug: "mailto:tusharkmr4126@gmail.com",
+    slug: "https://mail.google.com/mail/u/0/?fs=1&to=tusharkmr4126@gmail.com&tf=cm",
   },
   {
     name: "X",

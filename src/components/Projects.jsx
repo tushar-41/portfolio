@@ -27,8 +27,8 @@ const Projects = () => {
           name="WiseMoney"
           description="A real-time expense sharing platform that allows users to track, split, and settle shared expenses across groups with instant balance updates and activity tracking."
           image="/wisemoney.png"
-          github="https://github.com/your-username/wisemoney"
-          live="https://wisemoney.live"
+          github="https://github.com/tushar-41/wisemoney"
+          live="https://wisemoney.vercel.app"
           techs={["Next.js", "Convex", "Clerk", "Tailwind CSS"]}
           featured={true}
         />
@@ -37,8 +37,8 @@ const Projects = () => {
           name="SmartCreate"
           description="An AI-powered CMS platform enabling creators to write, edit, publish, and manage rich content with AI-assisted editing, real-time data storage, and optimized media delivery."
           image="/smartcreate.png"
-          github="https://github.com/your-username/smartcreate"
-          live="https://smartcreate.live"
+          github="https://github.com/tushar-41/smartcreate"
+          live="https://smartcreate.vercel.app"
           techs={[
             "Next.js",
             "Tailwind CSS",
@@ -54,8 +54,8 @@ const Projects = () => {
           name="EliteCollege"
           description="A student-focused platform that ranks IPU colleges based on structured public data, helping students compare institutions using filters and ranking logic."
           image="/elitecollege.png"
-          github="https://github.com/your-username/elitecollege"
-          live="https://elitecollege.live"
+          github="https://github.com/tushar-41/elitecollege"
+          live="https://elitecollege.vercel.app"
           techs={["Next.js", "Tailwind CSS", "Vercel"]}
         />
       </div>

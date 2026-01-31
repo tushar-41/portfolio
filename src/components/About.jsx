@@ -5,6 +5,7 @@ import {
   GraduationCap,
   Sparkles,
 } from "lucide-react";
+import Link from "next/link";
 import React from "react";
 
 const About = () => {
@@ -86,10 +87,12 @@ const About = () => {
 
           {/* CTA Button */}
           <div className="pt-4">
-            <button className="group inline-flex items-center gap-2 px-6 py-3 bg-black dark:bg-white text-white dark:text-black rounded-full font-medium transition-all duration-300 hover:gap-4 hover:shadow-lg hover:scale-105 active:scale-95">
-              <span>Let's talk</span>
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </button>
+            <Link href={"https://x.com/tushar__46"}>
+              <button className="group inline-flex items-center gap-2 px-6 py-3 bg-black dark:bg-white text-white dark:text-black rounded-full font-medium transition-all duration-300 hover:gap-4 hover:shadow-lg hover:scale-105 active:scale-95">
+                <span>Let's talk</span>
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </Link>
           </div>
         </div>
       </div>
