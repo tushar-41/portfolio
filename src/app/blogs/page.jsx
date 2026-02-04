@@ -12,10 +12,13 @@ const Page = () => {
   const fetchBlogs = useCallback(async () => {
     try {
       setLoading(true);
-      const allBlogs = await fetch("http://localhost:3000/api/blogs", {
-        method: "GET",
-        cache: "force-cache",
-      });
+      const allBlogs = await fetch(
+        "https://tushar-portfolio-dev.vercel.app/api/blogs",
+        {
+          method: "GET",
+          cache: "force-cache",
+        },
+      );
 
       if (!allBlogs.ok) {
         throw new Error("Failed to fetch blogs");
