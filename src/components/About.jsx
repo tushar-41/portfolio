@@ -90,7 +90,7 @@ const About = () => {
             <Link href={"https://x.com/tushar__46"}>
               <button className="group inline-flex items-center gap-2 px-6 py-3 bg-black dark:bg-white text-white dark:text-black rounded-full font-medium transition-all duration-300 hover:gap-4 hover:shadow-lg hover:scale-105 active:scale-95">
                 <span>Let's talk</span>
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="size-4 transition-transform group-hover:tr anslate-x-1" />
               </button>
             </Link>
           </div>

@@ -6,7 +6,7 @@ import { ExternalLink, Github } from "lucide-react";
 const page = () => {
   return (
     <div className="min-h-screen flex flex-col items-center max-w-3xl mx-auto px-4">
-      <h1 className="text-4xl text-black/40 dark:text-stone-400 leading-1 font-manrope-400 w-full mt-40">
+      <h1 className="text-5xl font-serif text-black dark:text-white/50 leading-1 font-manrope-400 w-full mt-40">
         Projects
       </h1>
 
