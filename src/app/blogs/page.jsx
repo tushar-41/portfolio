@@ -16,7 +16,6 @@ const Page = () => {
         "https://tushar-portfolio-dev.vercel.app/api/blogs",
         {
           method: "GET",
-          cache: "force-cache",
         },
       );
 
