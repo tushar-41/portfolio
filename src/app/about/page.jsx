@@ -84,8 +84,8 @@ const AboutPage = () => {
               <>
                 <p className="text-black/70 dark:text-white/70 leading-relaxed mb-4">
                   JavaScript changed everything. Suddenly, my static pages could
-                  respond, interact, and feel alive. I built my first project—a
-                  simple to-do app—but it felt monumental. For the first time, I
+                  respond, interact, and feel alive. I built my first project a
+                  simple to do app but it felt monumental. For the first time, I
                   wasn't just following tutorials; I was creating something from
                   scratch.
                 </p>
@@ -107,7 +107,7 @@ const AboutPage = () => {
               <>
                 <p className="text-black/70 dark:text-white/70 leading-relaxed mb-4">
                   React felt overwhelming at first. Components, props, state,
-                  hooks—there was so much to learn. But I pushed through,
+                  hooks there was so much to learn. But I pushed through,
                   building small components, breaking things, and fixing them.
                   Slowly, it started to click.
                 </p>
@@ -159,7 +159,7 @@ const AboutPage = () => {
                 <p className="text-black/70 dark:text-white/70 leading-relaxed mb-4">
                   Now, I build with Next.js, work with modern tools like Convex
                   and Tailwind, and integrate AI into my projects. I've learned
-                  that development isn't just about writing code—it's about
+                  that development isn't just about writing code it's about
                   solving problems, creating experiences, and never stopping
                   learning.
                 </p>
