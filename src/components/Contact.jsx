@@ -16,7 +16,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-[60vh] w-auto bg-gradient-to-br from-transparent via-black/5 to-transparent dark:from-transparent dark:via-white/5 dark:to-transparent border border-black/20 dark:border-white/20 mt-5 rounded-2xl p-6 backdrop-blur-sm">
+    <div className="min-h-[60vh] max-w-3xl   bg-gradient-to-br from-transparent via-black/5 to-transparent dark:from-transparent dark:via-white/5 dark:to-transparent border border-black/20 dark:border-white/20 mt-5 rounded-2xl p-6 backdrop-blur-sm">
       {/* Header Section */}
       <div className="mb-8">
         <h2 className="text-3xl font-bold dark:text-white  mb-2 bg-gradient-to-r from-black to-black/60 dark:from-white dark:to-white/60 bg-clip-text text-transparent">

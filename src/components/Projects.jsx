@@ -6,7 +6,7 @@ import Link from "next/link";
 
 const Projects = () => {
   return (
-    <div className="space-y-8 max-w-3xl">
+    <div className="space-y-8 md:max-w-3xl md:mx-auto max-w-xl">
       {/* Header Section */}
       <div className="bg-gradient-to-br from-transparent via-black/5 to-transparent dark:from-transparent dark:via-white/5 dark:to-transparent border border-black/20 dark:border-white/20 rounded-2xl p-8 backdrop-blur-sm">
         <div className="flex items-center gap-3 mb-3">

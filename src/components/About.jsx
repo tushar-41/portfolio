@@ -23,19 +23,17 @@ const About = () => {
             <img
               src="/pic-portfolio.jpg"
               alt="Tushar Kumar"
-              className="relative size-28 md:size-32 rounded-full border-2 border-black/20 dark:border-white/20 object-cover shadow-lg group-hover:scale-105 transition-transform duration-300"
+              className="relative md:size-32 size-20 rounded-full border-2 border-black/20 dark:border-white/20 object-cover shadow-lg group-hover:scale-105 transition-transform duration-300"
             />
-            {/* Online Indicator */}
-            <div className="absolute bottom-2 right-2 size-4 bg-green-500 rounded-full border-2 border-white dark:border-black animate-pulse" />
           </div>
 
           {/* Name and Status */}
           <div className="flex-1 space-y-3">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-black to-black/60 dark:from-white dark:to-white/60 bg-clip-text text-transparent mb-2">
+              <h1 className="text-3xl md:text-5xl font-bold bg-gradient-to-r from-black to-black/60 dark:from-white dark:to-white/60 bg-clip-text text-transparent mb-2">
                 Tushar Kumar
               </h1>
-              <p className="text-lg text-black/60 dark:text-white/60 font-medium">
+              <p className="text-[15px] md:text-lg text-black/60 dark:text-white/60 font-medium">
                 Full-Stack Developer & Student
               </p>
             </div>

@@ -1,148 +1,139 @@
 "use client";
-import { Button } from "@/components/ui/button";
-import { ArrowDownWideNarrow, Plus } from "lucide-react";
-import React, { useEffect, useState, useCallback, useMemo } from "react";
 
-const Page = () => {
+import AddBlog from "@/components/AddBlog";
+import { Button } from "@/components/ui/button";
+import { Plus, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+
+export default function Page() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [openModal, setOpenModal] = useState(false);
 
-  const fetchBlogs = useCallback(async () => {
-    try {
-      setLoading(true);
-      const allBlogs = await fetch(
-        "https://tushar-portfolio-dev.vercel.app/api/blogs",
-        {
-          method: "GET",
-        },
-      );
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [showAddBlogModal, setShowAddBlogModal] = useState(false);
+  const [authLoading, setAuthLoading] = useState(false);
 
-      if (!allBlogs.ok) {
-        throw new Error("Failed to fetch blogs");
+  // Fetch blogs
+  useEffect(() => {
+    async function fetchBlogs() {
+      try {
+        const res = await fetch("/api/blogs");
+        const data = await res.json();
+        setBlogs(data);
+      } catch {
+        setError("Failed to load blogs");
+      } finally {
+        setLoading(false);
       }
-
-      const response = await allBlogs.json();
-      setBlogs(response);
-      setError(null);
-    } catch (error) {
-      setError(error.message);
-    } finally {
-      setLoading(false);
     }
+    fetchBlogs();
   }, []);
 
-  useEffect(() => {
-    fetchBlogs();
-  }, [fetchBlogs]);
+  // Handle authentication
+  async function handleAuth(e) {
+    if (e.key !== "Enter") return;
 
-  const blogsList = useMemo(() => {
-    return blogs.map((data, index) => (
-      <Card
-        key={data.id || index}
-        title={data.title}
-        description={data.description}
-        maxLength={data.maxLength}
-        created_at={data.created_at}
-      />
-    ));
-  }, [blogs]);
+    setAuthLoading(true);
 
-  // if (openModal) {
-  //   return;
-  // }
+    const res = await fetch("/api/auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ encryptkey: e.target.value }),
+    });
+
+    const data = await res.json();
+    setAuthLoading(false);
+
+    if (data.ok) {
+      toast.success("Authenticated", { duration: 2000 });
+      setShowAuthModal(false);
+      setShowAddBlogModal(true); // 👉 open AddBlog modal
+    } else {
+      toast.error("Invalid encryption key", { duration: 2000 });
+    }
+  }
 
   return (
     <div className="min-h-screen max-w-3xl mx-auto px-4">
-      <div className="flex justify-between mt-28">
-        <h1 className="text-3xl font-medium tracking-tight  ml-2 mb-5">
-          All Blogs
-        </h1>
-        <div>
-          <Button
-            className={
-              "flex gap-2 text-md hover:scale-105 hover:cursor-pointer transition-all duration-300"
-            }
-            onClick={() => setOpenModal((prev) => !prev)}
-          >
-            Add <Plus size={4} />
-          </Button>
-        </div>
+      {/* Header */}
+      <div className="flex justify-between items-center mt-24 mb-8">
+        <h1 className="text-3xl font-medium">All Blogs</h1>
+        <Button onClick={() => setShowAuthModal(true)}>
+          Add <Plus size={14} />
+        </Button>
       </div>
 
-      <main>
-        {loading && (
-          <div className="text-center py-20 text-sm text-neutral-500">
-            Loading blogs…
-          </div>
-        )}
+      {/* Blog list */}
+      {loading && (
+        <p className="text-center text-sm text-neutral-500">Loading blogs...</p>
+      )}
 
-        {error && <div className="text-sm text-red-600 py-10">{error}</div>}
+      {error && <p className="text-center text-sm text-red-500">{error}</p>}
 
-        {!loading && !error && blogs.length === 0 && (
-          <div className="text-center py-20 text-sm text-neutral-500">
-            No blogs yet
-          </div>
-        )}
+      {!loading && !error && blogs.length === 0 && (
+        <p className="text-center text-sm text-neutral-500">No blogs yet</p>
+      )}
 
-        {!loading && !error && blogs.length > 0 && (
-          <div className="flex flex-col items-center gap-10">
-            {blogsList}
-            {openModal && (
-              <div className="fixed inset-0 z-50 bg-transparent backdrop-blur-lg p-4 border rounded-sm flex items-center justify-center">
-                <div className="flex gap-2 items-center justify-center h-auto w-auto p-2 border border-white/30 rounded-lg">
-                  <h2 className="text-sm mb-2 mt-2">ALERT!!</h2>
-                  <input
-                    placeholder="Enter the encrypted pass"
-                    className="text-[12px] border border-white/30 rounded-sm p-2 placeholder:bg-transparent border-none outline-none"
-                  />
-                </div>
-              </div>
+      {!loading &&
+        !error &&
+        blogs.map((blog) => (
+          <article key={blog.id} className="border rounded-xl p-6 mb-6">
+            <h2 className="text-xl font-medium mb-2">{blog.title}</h2>
+            <p className="text-sm text-neutral-600">{blog.description}</p>
+          </article>
+        ))}
+
+      {/* AUTH MODAL */}
+      {showAuthModal && (
+        <div
+          className="fixed inset-0 z-50 backdrop-blur-md flex items-center justify-center"
+          onClick={() => setShowAuthModal(false)}
+        >
+          <div
+            className="border rounded-lg p-4 flex gap-3 items-center bg-white dark:bg-black"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {authLoading ? (
+              <span className="text-sm animate-pulse">Authenticating...</span>
+            ) : (
+              <input
+                placeholder="Enter encryption key"
+                onKeyDown={handleAuth}
+                className="text-sm outline-none"
+              />
             )}
+            <button onClick={() => setShowAuthModal(false)}>
+              <X size={16} />
+            </button>
           </div>
-        )}
-      </main>
+        </div>
+      )}
+
+      {/* ADD BLOG MODAL */}
+      {showAddBlogModal && (
+        <div
+          className="fixed inset-0 z-50 backdrop-blur-md flex items-center justify-center"
+          onClick={() => setShowAddBlogModal(false)}
+        >
+          <div
+            className="relative bg-white dark:bg-black border rounded-xl p-6 w-full max-w-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close button */}
+            <button
+              className="absolute top-3 right-3"
+              onClick={() => setShowAddBlogModal(false)}
+            >
+              <X size={16} />
+            </button>
+
+            {/* AddBlog component */}
+            <AddBlog />
+          </div>
+        </div>
+      )}
     </div>
   );
-};
-
-export default Page;
-
-const Card = React.memo(({ title, description, maxLength, created_at }) => {
-  const formattedDate = useMemo(() => {
-    if (!created_at) return "";
-    try {
-      return new Date(created_at).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      });
-    } catch {
-      return created_at;
-    }
-  }, [created_at]);
-
-  return (
-    <article className="w-full max-w-4xl bg-transparent border border-neutral-200 rounded-xl p-6 transition-all duration-300 hover:border-neutral-400 mb-2">
-      <h2 className="text-xl font-medium text-black dark:text-white mb-2 line-clamp-2">
-        {title || "Untitled"}
-      </h2>
-
-      <p className="text-sm text-black dark:text-white leading-relaxed line-clamp-3">
-        {description || "No description available"}
-      </p>
-
-      <div className="flex items-center gap-6 text-xs text-black dark:text-white mt-4">
-        <span>{maxLength || 0} min read</span>
-        {formattedDate && <span>{formattedDate}</span>}
-      </div>
-
-      <button className="mt-5 text-sm font-medium text-black dark:text-white hover:underline underline-offset-4">
-        Read more →
-      </button>
-    </article>
-  );
-});
-
-Card.displayName = "Card";
+}
