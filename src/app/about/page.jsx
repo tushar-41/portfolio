@@ -192,7 +192,7 @@ const AboutPage = () => {
             interesting conversations about technology and development.
           </p>
           <a
-            href="mailto:your.email@example.com"
+            href="https://mail.google.com/mail/u/0/?fs=1&to=tusharkmr4126@gmail.com&tf=cm"
             className="inline-flex items-center gap-2 px-6 py-3 bg-black dark:bg-white text-white dark:text-black rounded-full font-medium hover:scale-105 transition-all duration-300"
           >
             Get in Touch
