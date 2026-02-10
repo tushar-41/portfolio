@@ -1,7 +1,9 @@
 "use client";
 import React, { useState } from "react";
+import { toast } from "sonner";
 
-const AddBlog = () => {
+const AddBlog = ({ setBlogState }) => {
+  const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -17,9 +19,38 @@ const AddBlog = () => {
     }));
   }
 
+  const addBlog = async (data) => {
+    if (!data) return;
+
+    try {
+      const result = await fetch("/api/add", {
+        method: "POST",
+        body: JSON.stringify({
+          title: data.title,
+          description: data.description,
+          content: data.content,
+        }),
+      });
+
+      const response = await result.json();
+      if (response.ok) {
+        setLoading(false);
+        toast.success("Blog created successfull", {
+          duration: 2000,
+        });
+        setBlogState(false);
+      }
+    } catch (error) {
+      toast.error(error.message, {
+        duration: 2000,
+      });
+    }
+  };
+
   function handleSubmit(e) {
+    setLoading(true);
     e.preventDefault();
-    console.log(form);
+    addBlog(form);
   }
 
   return (
@@ -105,9 +136,9 @@ const AddBlog = () => {
 
           <button
             type="submit"
-            className="w-full bg-white hover:bg-gray-200 text-black font-medium py-2 px-6 rounded transition duration-200 text-sm mt-2"
+            className={`w-full bg-white hover:bg-gray-200 text-black font-medium py-2 px-6 rounded transition duration-200 text-sm mt-2 ${loading ? "animate-pulse duration-500 transition-all" : ""} `}
           >
-            Publish Blog
+            {loading ? "Publishing blog ..." : "Publish blog"}
           </button>
         </form>
       </div>

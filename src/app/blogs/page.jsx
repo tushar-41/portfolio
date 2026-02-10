@@ -2,7 +2,7 @@
 
 import AddBlog from "@/components/AddBlog";
 import { Button } from "@/components/ui/button";
-import { Plus, X } from "lucide-react";
+import { Link, Plus, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -49,7 +49,7 @@ export default function Page() {
     if (data.ok) {
       toast.success("Authenticated", { duration: 2000 });
       setShowAuthModal(false);
-      setShowAddBlogModal(true); // 👉 open AddBlog modal
+      setShowAddBlogModal(true);
     } else {
       toast.error("Invalid encryption key", { duration: 2000 });
     }
@@ -79,9 +79,15 @@ export default function Page() {
       {!loading &&
         !error &&
         blogs.map((blog) => (
-          <article key={blog.id} className="border rounded-xl p-6 mb-6">
+          <article
+            key={blog.id}
+            className="relative border rounded-xl p-6 mb-6 group"
+          >
             <h2 className="text-xl font-medium mb-2">{blog.title}</h2>
             <p className="text-sm text-neutral-600">{blog.description}</p>
+            <p className="absolute inset-0 z-20 text-xl bg-black/30 backdrop-blur-2xl group-hover:block hidden dark:text-white text-black transition-all duration-300 border border-white rounded-lg p-2 overflow-hidden self-start">
+              {blog?.content}
+            </p>
           </article>
         ))}
 
@@ -130,7 +136,7 @@ export default function Page() {
             </button>
 
             {/* AddBlog component */}
-            <AddBlog />
+            <AddBlog setBlogState={setShowAddBlogModal} />
           </div>
         </div>
       )}

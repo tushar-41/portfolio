@@ -1,6 +1,6 @@
 import React from "react";
 import ProjectCard from "./ProjectCard";
-import { Code2, ExternalLinkIcon, Sparkles } from "lucide-react";
+import { ExternalLinkIcon } from "lucide-react";
 import { Button } from "./ui/button";
 import Link from "next/link";
 

@@ -7,8 +7,12 @@ export async function POST(request) {
   if (!title || !description || !content)
     return new Response(
       JSON.stringify({
+        ok: false,
         message: "Data is not provided",
       }),
+      {
+        status: 400,
+      },
     );
   try {
     const data = await prisma.blog.create({
@@ -20,18 +24,22 @@ export async function POST(request) {
       },
     });
 
-    return new Response(JSON.stringify(data), {
-      status: 200,
-      headers: {
-        "Content-Type": "application/json",
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        message: "Blog is created",
+      }),
+      {
+        status: 201,
       },
-    });
+    );
   } catch (error) {
     console.log(error);
     return new Response(
       JSON.stringify({
+        ok: false,
         message: error.message,
-        error: "From the prisma ",
+        error: "From the prisma",
       }),
       {
         status: 400,

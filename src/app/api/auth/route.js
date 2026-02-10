@@ -1,7 +1,6 @@
 export async function POST(request) {
   try {
     const { encryptkey } = await request.json();
-    console.log(encryptkey);
     if (!encryptkey) {
       return new Response(
         JSON.stringify({
