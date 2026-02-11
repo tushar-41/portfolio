@@ -81,13 +81,10 @@ export default function Page() {
         blogs.map((blog) => (
           <article
             key={blog.id}
-            className="relative border rounded-xl p-6 mb-6 group"
+            className="relative border rounded-xl p-6 mb-6"
           >
             <h2 className="text-xl font-medium mb-2">{blog.title}</h2>
             <p className="text-sm text-neutral-600">{blog.description}</p>
-            <p className="absolute inset-0 z-20 text-xl bg-black/30 backdrop-blur-2xl group-hover:block hidden dark:text-white text-black transition-all duration-300 border border-white rounded-lg p-2 overflow-hidden self-start">
-              {blog?.content}
-            </p>
           </article>
         ))}
 

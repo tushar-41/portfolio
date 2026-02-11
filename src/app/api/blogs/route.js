@@ -6,9 +6,6 @@ export async function GET() {
     const allBlogs = await prisma.blog.findMany();
     return new NextResponse(JSON.stringify(allBlogs), {
       status: 200,
-      headers: {
-        "Content-Type": "application/json",
-      },
     });
   } catch (error) {
     return new Response(
