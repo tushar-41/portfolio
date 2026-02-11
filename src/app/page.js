@@ -17,7 +17,7 @@ const MainPage = () => {
         <h1 className="text-4xl font-serif">Skills</h1>
         <Skills />
       </section>
-      <section className="md:max-w-3xl md:mx-auto mx-2" id="skills">
+      <section className="md:min-w-3xl md:mx-auto mx-2" id="skills">
         <h1 className="text-4xl font-serif tracking-tight">How to connect ?</h1>
         <Contact />
       </section>

@@ -116,6 +116,24 @@ const projects = [
     ],
   },
   {
+    name: "CozySphere",
+    url: "https://cozysphere.onrender.com",
+    github:
+      "https://github.com/tushar-41/Cozysphere---A-travel-and-listing-website",
+    image: "/cozysphere.png",
+    description:
+      "A travel and stay listing website inspired by modern rental platforms, allowing users to explore listings, view detailed property information, and post reviews for different places.",
+    tech: [
+      "Node.js",
+      "Express.js",
+      "EJS",
+      "Bootstrap",
+      "HTML",
+      "CSS",
+      "Passport.js",
+    ],
+  },
+  {
     name: "EliteCollege",
     url: "https://elitecollege.vercel.app",
     github: "https://github.com/tushar-41/elitecollege",
