@@ -34,7 +34,7 @@ const About = () => {
                 Tushar Kumar
               </h1>
               <p className="text-[15px] md:text-lg text-black/60 dark:text-white/60 font-medium">
-                Full-Stack Developer & Student
+                Full-Stack Developer
               </p>
             </div>
 
