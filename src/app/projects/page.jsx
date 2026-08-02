@@ -142,23 +142,4 @@ const projects = [
       "A student-focused platform that ranks IPU colleges based on structured public data, helping students compare institutions using filters and ranking logic.",
     tech: ["Next.js", "Tailwind CSS", "Vercel"],
   },
-
-  {
-    name: "Tic-Tac-Toe",
-    url: "https://tic-tac-toe-gold-two.vercel.app/",
-    github: "https://github.com/tushar-41/tic-tac-toe",
-    image: "/ttt.png",
-    description:
-      "A classic tic-tac-toe game with an intuitive interface, smooth animations, and intelligent AI opponent. Perfect for quick gaming sessions and learning game logic.",
-    tech: ["React", "JavaScript", "CSS3", "Game Logic"],
-  },
-  {
-    name: "Stone Paper Scissors",
-    url: "https://sps-blond.vercel.app/",
-    github: "https://github.com/tushar-41/stone-paper-scissors",
-    image: "/sps.png",
-    description:
-      "An interactive stone-paper-scissors game with engaging animations, score tracking, and multiplayer support. Built with vanilla JavaScript for fun and learning.",
-    tech: ["JavaScript", "HTML5", "CSS3", "DOM"],
-  },
 ];
