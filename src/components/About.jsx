@@ -72,43 +72,16 @@ const About = () => {
 
       {/* About Content */}
       <div className="reveal bg-gradient-to-br from-transparent via-black/5 to-transparent dark:from-transparent dark:via-white/5 dark:to-transparent border border-black/20 dark:border-white/20 rounded-2xl p-5 md:p-8">
-        <div className="flex items-center gap-3 mb-6">
-          <h2 className="text-3xl font-bold text-black dark:text-white">
-            About Me
-          </h2>
-        </div>
-
-        <div className="space-y-4">
-          <p className="text-base md:text-lg text-black/70 dark:text-white/70 leading-relaxed">
-            Hi, I'm{" "}
-            <span className="font-semibold text-black dark:text-white">
-              Tushar
-            </span>{" "}
-            👋
-          </p>
-
-          <p className="text-base md:text-lg text-black/70 dark:text-white/70 leading-relaxed">
-            A 3rd-year student passionate about building things from scratch.
-            I'm constantly learning and growing through solo projects while
-            actively seeking internship opportunities to expand my skills in
-            modern frameworks and technologies.
-          </p>
-
-          <p className="text-base md:text-lg text-black/70 dark:text-white/70 leading-relaxed">
-            Every day brings new challenges and learning opportunities. I
-            believe in learning by doing, and I'm always excited to collaborate
-            with others who share the same passion for building amazing
-            products.
-          </p>
-
-          {/* CTA Button */}
-          <div className="pt-4">
-            <a href="https://x.com/tushar__46" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-6 py-3 bg-black dark:bg-white text-white dark:text-black rounded-full font-medium transition-all duration-300 hover:gap-4 hover:shadow-lg hover:scale-105 active:scale-95">
-                <span>Let's talk</span>
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </a>
-          </div>
-        </div>
+        <h2 className="text-3xl font-bold text-black dark:text-white">About Me</h2>
+        <p className="mt-4 text-base md:text-lg text-black/70 dark:text-white/70 leading-relaxed">
+          Hi, I'm <span className="font-semibold text-black dark:text-white">Tushar</span> 👋 I'm a final-year
+          engineering student and full-stack developer intern at Tychr. I like making web apps fast, automating
+          repetitive work, and taking products from idea to launch.
+        </p>
+        <a href="https://x.com/tushar__46" target="_blank" rel="noopener noreferrer" className="group mt-6 inline-flex items-center gap-2 px-6 py-3 bg-black dark:bg-white text-white dark:text-black rounded-full font-medium transition-all duration-300 hover:gap-4 hover:shadow-lg hover:scale-105 active:scale-95">
+          <span>Let's talk</span>
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+        </a>
       </div>
 
       {/* Quick Stats/Highlights */}
@@ -146,17 +119,17 @@ export default About;
 const highlights = [
   {
     icon: GraduationCap,
-    title: "Student Developer",
-    description: "3rd year, learning through building real projects",
+    title: "Final Year",
+    description: "B.Tech in ECE at BPIT, New Delhi, 2023 to 2027",
   },
   {
     icon: Code2,
-    title: "Modern Stack",
-    description: "Experienced in latest frameworks and technologies",
+    title: "Problem Solver",
+    description: "300+ DSA problems and a 200-day LeetCode badge",
   },
   {
     icon: Briefcase,
     title: "Open to Work",
-    description: "Seeking internship opportunities to grow",
+    description: "Happy to talk about full-stack roles",
   },
 ];

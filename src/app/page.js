@@ -2,6 +2,7 @@ import { DockDemo } from "@/components/Dock-bottom";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import About from "@/components/About";
+import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 
 const MainPage = () => {
@@ -10,6 +11,9 @@ const MainPage = () => {
       <div className="w-full max-w-3xl md:mt-40 mt-24">
         <About />
       </div>
+      <section id="experience" className="w-full max-w-3xl">
+        <Experience />
+      </section>
       <section id="projects" className="w-full max-w-3xl">
         <Projects />
       </section>

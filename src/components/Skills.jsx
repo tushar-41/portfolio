@@ -70,6 +70,10 @@ const groups = [
     techs: [
       "Node.js",
       "Express.js",
+      "FastAPI",
+      "Python",
+      "Microsoft Graph API",
+      "Cron Jobs",
       "GraphQL",
       "RESTful APIs",
       "WebSockets",
@@ -109,6 +113,7 @@ const groups = [
       "Supabase",
       "Firestore",
       "Redis",
+      "Convex",
       "Prisma ORM",
     ],
   },
