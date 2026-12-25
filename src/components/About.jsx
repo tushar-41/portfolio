@@ -46,12 +46,12 @@ const About = () => {
                 </span>
               </h1>
               <p className="text-[15px] md:text-lg text-black/60 dark:text-white/60 font-medium">
-                <span className="sr-only">Full-Stack Developer & Student</span>
+                <span className="sr-only">Full-Stack Developer</span>
                 <span className="roles" aria-hidden="true">
-                  <span>Full-Stack Developer & Student</span>
+                  <span>Full-Stack Developer</span>
                   <span>I build real-time web apps</span>
                   <span>I put AI into useful products</span>
-                  <span>Full-Stack Developer & Student</span>
+                  <span>Full-Stack Developer</span>
                 </span>
               </p>
             </div>
