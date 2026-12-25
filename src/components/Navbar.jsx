@@ -1,119 +1,92 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import * as motion from "motion/react-client";
-import { useDarkMode } from "@/darkModeContext/DarkMode";
+import React, { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { toggleDarkMode } from "@/darkModeContext/DarkMode";
+import { cn } from "@/lib/utils";
+
+const navItems = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
+  { name: "Projects", href: "/projects" },
+  { name: "Blogs", href: "/blogs" },
+];
 
 const Navbar = () => {
-  const { dark, toggleDarkMode } = useDarkMode();
-  const router = useRouter();
-
-  const [isMobile, setIsMobile] = useState(false);
+  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // ✅ Detect screen size
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const navItems = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Contact", href: "/contact" },
-    { name: "Projects", href: "/projects" },
-    { name: "Blogs", href: "/blogs" },
-  ];
+  const links = navItems.map(({ name, href }) => {
+    const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+    return (
+      <Link
+        key={href}
+        href={href}
+        aria-current={active ? "page" : undefined}
+        onClick={() => setIsMenuOpen(false)}
+        className={cn(
+          "relative py-1 transition-colors hover:text-black dark:hover:text-white",
+          "after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-current after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100",
+          active ? "text-black dark:text-white after:scale-x-100" : "text-black/60 dark:text-white/60",
+        )}
+      >
+        {name}
+      </Link>
+    );
+  });
 
   return (
-    <motion.nav
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className="fixed top-4 left-1/2 -translate-x-1/2 z-50
-      w-[95%] max-w-4xl rounded-full border
-      backdrop-blur-lg bg-white/70 dark:bg-black/60
-      border-neutral-300 dark:border-white/30 px-4 py-2"
-    >
-      {/* Top bar */}
-      <div className="flex items-center justify-between">
-        <img
-          src="/pic-portfolio.jpg"
-          className="size-9 rounded-full"
-          alt="profile"
-        />
-
-        {/* Desktop menu */}
-        {!isMobile && (
-          <div className="flex gap-6 text-sm">
-            {navItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => router.push(item.href)}
-                className="text-black/60 hover:text-black
-                dark:text-white/60 dark:hover:text-white transition"
-              >
-                {item.name}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Right icons */}
-        <div className="flex items-center gap-3">
-          {dark ? (
-            <Sun
-              size={20}
-              onClick={toggleDarkMode}
-              className="cursor-pointer text-white/70 hover:text-white"
+    <>
+      <div className="scroll-progress fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-black dark:bg-white" />
+      <nav className="rise fixed inset-x-0 top-4 z-50 mx-auto w-[95%] max-w-4xl">
+        <div className="flex items-center justify-between rounded-full border border-neutral-300 dark:border-white/30 bg-white/70 dark:bg-black/60 backdrop-blur-lg px-4 py-2">
+          <Link href="/" aria-label="Home">
+            <Image
+              src="/pic-portfolio.jpg"
+              width={36}
+              height={36}
+              className="size-9 rounded-full object-cover"
+              alt=""
             />
-          ) : (
-            <Moon
-              size={20}
-              onClick={toggleDarkMode}
-              className="cursor-pointer text-black/60 hover:text-black"
-            />
-          )}
+          </Link>
 
-          {/* Mobile hamburger */}
-          {isMobile && (
+          <div className="hidden md:flex gap-6 text-sm">{links}</div>
+
+          <div className="flex items-center gap-3 text-black/60 dark:text-white/70">
             <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-1 rounded-md border dark:border-white/30"
+              type="button"
+              aria-label="Toggle dark mode"
+              onClick={(e) => {
+                const box = e.currentTarget.getBoundingClientRect();
+                toggleDarkMode(box.x + box.width / 2, box.y + box.height / 2);
+              }}
+              className="cursor-pointer p-1 hover:text-black dark:hover:text-white hover:rotate-12 transition"
+            >
+              <Sun size={20} className="hidden dark:block" />
+              <Moon size={20} className="dark:hidden" />
+            </button>
+            <button
+              type="button"
+              aria-label="Menu"
+              aria-expanded={isMenuOpen}
+              onClick={() => setIsMenuOpen((open) => !open)}
+              className="md:hidden p-1 rounded-md border dark:border-white/30"
             >
               {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
-          )}
+          </div>
         </div>
-      </div>
 
-      {/* Mobile dropdown */}
-      {isMobile && isMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="fixed inset-0 z-100 flex flex-col text-center min-h-screen opacity-80 gap-5 mt-14 dark:bg-black/90 bg-white/90 backdrop-blur-lg border border-none rounded-lg h-full w-full"
-        >
-          {navItems.map((item) => (
-            <button
-              key={item.name}
-              onClick={() => {
-                router.push(item.href);
-                setIsMenuOpen(false);
-              }}
-              className="text-black/70 dark:text-white/70 hover:scale-105 transition text-xl dark:hover:text-white hover:text-black"
-            >
-              {item.name}
-            </button>
-          ))}
-        </motion.div>
-      )}
-    </motion.nav>
+        {isMenuOpen && (
+          <div className="rise md:hidden mt-2 flex flex-col items-center gap-4 rounded-3xl border border-neutral-300 dark:border-white/30 bg-white dark:bg-black py-6 text-xl">
+            {links}
+          </div>
+        )}
+      </nav>
+    </>
   );
 };
 

@@ -3,16 +3,17 @@ import {
   Briefcase,
   Code2,
   GraduationCap,
-  Sparkles,
 } from "lucide-react";
-import Link from "next/link";
+import Image from "next/image";
 import React from "react";
+
+const NAME = "Tushar Kumar";
 
 const About = () => {
   return (
     <div className="space-y-8 max-w-3xl">
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-transparent via-black/5 to-transparent dark:from-transparent dark:via-white/5 dark:to-transparent border border-black/20 dark:border-white/20 rounded-2xl p-8 backdrop-blur-sm overflow-hidden">
+      <div className="rise relative bg-gradient-to-br from-transparent via-black/5 to-transparent dark:from-transparent dark:via-white/5 dark:to-transparent border border-black/20 dark:border-white/20 rounded-2xl p-5 md:p-8 overflow-hidden">
         {/* Decorative Element */}
         <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-black/5 to-transparent dark:from-white/5 dark:to-transparent rounded-full blur-3xl" />
 
@@ -20,9 +21,13 @@ const About = () => {
           {/* Profile Image */}
           <div className="relative group">
             <div className="absolute inset-0 bg-gradient-to-br from-black/20 to-black/5 dark:from-white/20 dark:to-white/5 rounded-full blur-xl group-hover:blur-2xl transition-all duration-300" />
-            <img
+            <Image
               src="/pic-portfolio.jpg"
               alt="Tushar Kumar"
+              width={256}
+              height={256}
+              sizes="128px"
+              preload
               className="relative md:size-32 size-20 rounded-full border-2 border-black/20 dark:border-white/20 object-cover shadow-lg group-hover:scale-105 transition-transform duration-300"
             />
           </div>
@@ -30,11 +35,24 @@ const About = () => {
           {/* Name and Status */}
           <div className="flex-1 space-y-3">
             <div>
-              <h1 className="text-3xl md:text-5xl font-bold bg-gradient-to-r from-black to-black/60 dark:from-white dark:to-white/60 bg-clip-text text-transparent mb-2">
-                Tushar Kumar
+              <h1 className="text-3xl md:text-5xl font-bold text-black dark:text-white mb-2">
+                <span className="sr-only">{NAME}</span>
+                <span aria-hidden="true">
+                  {[...NAME].map((letter, i) => (
+                    <span key={i} className="letter whitespace-pre" style={{ "--i": i }}>
+                      {letter}
+                    </span>
+                  ))}
+                </span>
               </h1>
               <p className="text-[15px] md:text-lg text-black/60 dark:text-white/60 font-medium">
-                Full-Stack Developer & Student
+                <span className="sr-only">Full-Stack Developer & Student</span>
+                <span className="roles" aria-hidden="true">
+                  <span>Full-Stack Developer & Student</span>
+                  <span>I build real-time web apps</span>
+                  <span>I put AI into useful products</span>
+                  <span>Full-Stack Developer & Student</span>
+                </span>
               </p>
             </div>
 
@@ -53,7 +71,7 @@ const About = () => {
       </div>
 
       {/* About Content */}
-      <div className="bg-gradient-to-br from-transparent via-black/5 to-transparent dark:from-transparent dark:via-white/5 dark:to-transparent border border-black/20 dark:border-white/20 rounded-2xl p-8 backdrop-blur-sm">
+      <div className="reveal bg-gradient-to-br from-transparent via-black/5 to-transparent dark:from-transparent dark:via-white/5 dark:to-transparent border border-black/20 dark:border-white/20 rounded-2xl p-5 md:p-8">
         <div className="flex items-center gap-3 mb-6">
           <h2 className="text-3xl font-bold text-black dark:text-white">
             About Me
@@ -85,12 +103,10 @@ const About = () => {
 
           {/* CTA Button */}
           <div className="pt-4">
-            <Link href={"https://x.com/tushar__46"}>
-              <button className="group inline-flex items-center gap-2 px-6 py-3 bg-black dark:bg-white text-white dark:text-black rounded-full font-medium transition-all duration-300 hover:gap-4 hover:shadow-lg hover:scale-105 active:scale-95">
+            <a href="https://x.com/tushar__46" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-6 py-3 bg-black dark:bg-white text-white dark:text-black rounded-full font-medium transition-all duration-300 hover:gap-4 hover:shadow-lg hover:scale-105 active:scale-95">
                 <span>Let's talk</span>
-                <ArrowRight className="size-4 transition-transform group-hover:tr anslate-x-1" />
-              </button>
-            </Link>
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </a>
           </div>
         </div>
       </div>
@@ -102,7 +118,7 @@ const About = () => {
           return (
             <div
               key={index}
-              className="group relative bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent border border-black/20 dark:border-white/20 rounded-xl p-6 hover:border-black dark:hover:border-white transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+              className="spotlight group relative bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent border border-black/20 dark:border-white/20 rounded-xl p-5 md:p-6 hover:border-black dark:hover:border-white transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
             >
               <div className="flex items-start gap-4">
                 <div className="p-3 rounded-lg bg-black/5 dark:bg-white/5 group-hover:bg-black dark:group-hover:bg-white transition-all duration-300">

@@ -1,131 +1,52 @@
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import { Button } from "./ui/button";
+import { ArrowUpRight } from "lucide-react";
+import ProjectLinks from "./ProjectLinks";
 import TechUsed from "./techUsed";
-import Image from "next/image";
-import { ExternalLink, ExternalLinkIcon, Github } from "lucide-react";
 
-const ProjectCard = ({
-  name,
-  description,
-  image,
-  github,
-  live,
-  techs,
-  featured,
-}) => {
+const ProjectCard = ({ project }) => {
+  const { slug, name, kind, year, description, image, tech } = project;
   return (
-    <div
-      className={`
-        group relative rounded-2xl overflow-hidden
-        border border-black/20 dark:border-white/20
-        bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent
-        backdrop-blur-sm
-        hover:border-black dark:hover:border-white
-        hover:shadow-2xl hover:-translate-y-2
-        transition-all duration-500
-        ${featured ? "md:col-span-2" : ""}
-      `}
-    >
-      {/* Featured Badge */}
-      {featured && (
-        <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-black dark:bg-white text-white dark:text-black text-xs font-semibold rounded-full">
-          Featured
-        </div>
-      )}
+    <article className="reveal h-full">
+      <div className="spotlight group relative flex h-full flex-col rounded-2xl overflow-hidden border border-black/20 dark:border-white/20 bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent hover:border-black dark:hover:border-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
+        <Link
+          href={`/projects/${slug}`}
+          tabIndex={-1}
+          aria-hidden="true"
+          className="relative block aspect-[1.95] overflow-hidden bg-black/5 dark:bg-white/5"
+        >
+          <Image
+            src={image}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 372px, 100vw"
+            className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+          />
+        </Link>
 
-      {/* Image Section with Overlay */}
-      <div className="relative h-56 w-full overflow-hidden bg-black/5 dark:bg-white/5">
-        <Image
-          src={image}
-          alt={name}
-          fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
-        />
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-        {/* Quick Action Buttons on Hover */}
-        <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-500">
-          {github && (
-            <Link href={github} target="_blank">
-              <button className="p-3 bg-white dark:bg-black rounded-full shadow-lg hover:scale-110 transition-transform">
-                <Github className="size-5 text-black dark:text-white" />
-              </button>
-            </Link>
-          )}
-          {live && (
-            <Link href={live} target="_blank">
-              <button className="p-3 bg-white dark:bg-black rounded-full shadow-lg hover:scale-110 transition-transform">
-                <ExternalLink className="size-5 text-black dark:text-white" />
-              </button>
-            </Link>
-          )}
+        <div className="flex flex-1 flex-col gap-4 p-6">
+          <div>
+            <p className="text-xs text-black/50 dark:text-white/50">
+              {kind}, {year}
+            </p>
+            <h3 className="mt-1 text-xl font-bold text-black dark:text-white">
+              <Link href={`/projects/${slug}`} className="inline-flex items-center gap-1">
+                {name}
+                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </h3>
+          </div>
+          <p className="text-sm text-black/60 dark:text-white/60 leading-relaxed">{description}</p>
+          <div className="flex flex-wrap gap-2">
+            {tech.slice(0, 4).map((t) => (
+              <TechUsed key={t} tech={t} />
+            ))}
+          </div>
+          <ProjectLinks project={project} className="mt-auto pt-2" />
         </div>
       </div>
-
-      {/* Content Section */}
-      <div className="p-6 space-y-4">
-        {/* Title */}
-        <h3 className="text-xl font-bold text-black dark:text-white group-hover:text-black/80 dark:group-hover:text-white/80 transition-colors">
-          {name}
-        </h3>
-
-        {/* Description */}
-        <p className="text-sm text-black/60 dark:text-white/60 leading-relaxed line-clamp-3">
-          {description}
-        </p>
-
-        {/* Tech Stack */}
-        <div className="flex flex-wrap gap-2 pt-2">
-          {techs?.map((tech, index) => (
-            <TechUsed key={index} tech={tech} id={index} />
-          ))}
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex gap-3 pt-4">
-          {github && (
-            <Link href={github} target="_blank" className="flex-1">
-              <Button
-                className="
-                  w-full text-sm font-medium
-                  bg-black/10 dark:bg-white/10
-                  hover:bg-black dark:hover:bg-white
-                  text-black dark:text-white
-                  hover:text-white dark:hover:text-black
-                  border border-black/20 dark:border-white/20
-                  hover:border-black dark:hover:border-white
-                  transition-all duration-300
-                  rounded-xl
-                "
-              >
-                <Github className="size-4 mr-2" />
-                Code
-              </Button>
-            </Link>
-          )}
-          {live && (
-            <Link href={live} target="_blank" className="flex-1">
-              <Button
-                className="
-                  w-full text-sm font-medium
-                  bg-black dark:bg-white
-                  text-white dark:text-black
-                  hover:bg-black/80 dark:hover:bg-white/80
-                  border-none
-                  transition-all duration-300
-                  rounded-xl
-                "
-              >
-                <ExternalLinkIcon className="size-4 mr-2" />
-                Live Demo
-              </Button>
-            </Link>
-          )}
-        </div>
-      </div>
-    </div>
+    </article>
   );
 };
 

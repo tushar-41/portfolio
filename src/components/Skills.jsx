@@ -1,102 +1,115 @@
 import React from "react";
 import TechUsed from "./techUsed";
+import { Marquee } from "./ui/marquee";
 
-const Skills = () => {
-  return (
-    <div className="h-auto max-w-3xl ">
-      <h1 className="text-2xl mt-3 font-serif text-black dark:text-white">
-        Frontend Skill
-      </h1>
-      <div className="flex flex-wrap gap-4 mt-1">
-        {frontendTechs.map((name, idx) => (
-          <TechUsed tech={`${name}`} key={idx} id={idx} />
+const Skills = () => (
+  <div className="max-w-3xl">
+    <div
+      aria-hidden="true"
+      className="mt-4 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+    >
+      <Marquee pauseOnHover repeat={2} className="[--gap:2.5rem]">
+        {highlights.map((name) => (
+          <span key={name} className="text-2xl font-serif text-black/40 dark:text-white/40 whitespace-nowrap">
+            {name}
+          </span>
         ))}
-      </div>
-      <h1 className="text-2xl mt-7 font-serif text-black dark:text-white">
-        Backend Skill
-      </h1>
-      <div className="flex flex-wrap gap-4 mt-1">
-        {backendTechs.map((name, idx) => (
-          <TechUsed tech={`${name}`} key={idx} id={idx} />
-        ))}
-      </div>
-      <h1 className="text-2xl mt-7 font-serif text-black dark:text-white">
-        Devops and Tools
-      </h1>
-      <div className="flex flex-wrap gap-4 mt-1">
-        {devopsAndTools.map((name, idx) => (
-          <TechUsed tech={`${name}`} key={idx} id={idx} />
-        ))}
-      </div>
-      <h1 className="text-2xl mt-7 font-serif text-black dark:text-white">
-        Database
-      </h1>
-      <div className="flex flex-wrap gap-4 mt-1">
-        {databaseTechs.map((name, idx) => (
-          <TechUsed tech={`${name}`} key={idx} id={idx} />
-        ))}
-      </div>
+      </Marquee>
     </div>
-  );
-};
+    {groups.map(({ title, techs }) => (
+      <div key={title} className="reveal mt-7">
+        <h3 className="text-2xl font-serif text-black dark:text-white">{title}</h3>
+        <div className="flex flex-wrap gap-3 mt-3">
+          {techs.map((name) => (
+            <TechUsed tech={name} key={name} />
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+);
 
 export default Skills;
 
-const frontendTechs = [
-  "React.js",
+const highlights = [
   "Next.js",
+  "React",
   "TypeScript",
-  "JavaScript",
-  "HTML",
-  "CSS",
-  "Tailwind CSS",
-  "Material UI",
-  "Shadcn/ui",
-  "Redux Toolkit",
-  "React Query",
-  "Zustand",
-  "SWR",
-  "Webpack",
-  "WebRTC",
-];
-
-const devopsAndTools = [
-  "Git",
-  "GitHub Actions",
-  "Docker",
-  "Kubernetes",
-  "Vercel",
-  "Railway",
-  "AWS (S3, Lambda, EC2)",
-  "NGINX",
-  "Postman",
-  "Zod",
-  "ESLint",
-  "Prettier",
-  "CI/CD Pipelines",
-  "Figma",
-  "Chrome DevTools",
-];
-
-const databaseTechs = [
+  "Node.js",
+  "Convex",
   "PostgreSQL",
   "MongoDB",
-  "MySQL",
-  "Supabase",
-  "Firestore",
-  "Redis",
-  "Prisma ORM",
+  "Tailwind CSS",
+  "Prisma",
+  "Docker",
 ];
 
-const backendTechs = [
-  "Node.js",
-  "Express.js",
-  "GraphQL",
-  "RESTful APIs",
-  "WebSockets",
-  "Socket.io",
-  "Firebase Admin SDK",
-  "Clerk Auth",
-  "Cloudinary",
-  "Drizzle ORM",
+const groups = [
+  {
+    title: "Frontend",
+    techs: [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "Material UI",
+      "Shadcn/ui",
+      "Redux Toolkit",
+      "React Query",
+      "Zustand",
+      "SWR",
+      "Webpack",
+      "WebRTC",
+    ],
+  },
+  {
+    title: "Backend",
+    techs: [
+      "Node.js",
+      "Express.js",
+      "GraphQL",
+      "RESTful APIs",
+      "WebSockets",
+      "Socket.io",
+      "Firebase Admin SDK",
+      "Clerk Auth",
+      "Cloudinary",
+      "Drizzle ORM",
+    ],
+  },
+  {
+    title: "DevOps and tools",
+    techs: [
+      "Git",
+      "GitHub Actions",
+      "Docker",
+      "Kubernetes",
+      "Vercel",
+      "Railway",
+      "AWS (S3, Lambda, EC2)",
+      "NGINX",
+      "Postman",
+      "Zod",
+      "ESLint",
+      "Prettier",
+      "CI/CD Pipelines",
+      "Figma",
+      "Chrome DevTools",
+    ],
+  },
+  {
+    title: "Database",
+    techs: [
+      "PostgreSQL",
+      "MongoDB",
+      "MySQL",
+      "Supabase",
+      "Firestore",
+      "Redis",
+      "Prisma ORM",
+    ],
+  },
 ];

@@ -1,142 +1,58 @@
-"use client";
+import Link from "next/link";
+import React from "react";
+import { ArrowRight, PenLine } from "lucide-react";
+import BlogMeta, { Tags } from "@/components/BlogMeta";
+import prisma from "@/lib/prismaClient";
 
-import AddBlog from "@/components/AddBlog";
-import { Button } from "@/components/ui/button";
-import { Plus, X } from "lucide-react";
-import { useEffect, useState } from "react";
-import { toast } from "sonner";
+export const metadata = {
+  title: "Blogs",
+  description: "Notes by Tushar Kumar on AI, software and building things.",
+};
 
-export default function Page() {
-  const [blogs, setBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  const [showAuthModal, setShowAuthModal] = useState(false);
-  const [showAddBlogModal, setShowAddBlogModal] = useState(false);
-  const [authLoading, setAuthLoading] = useState(false);
-
-  // Fetch blogs
-  useEffect(() => {
-    async function fetchBlogs() {
-      try {
-        const res = await fetch("/api/blogs");
-        const data = await res.json();
-        setBlogs(data);
-      } catch {
-        setError("Failed to load blogs");
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchBlogs();
-  }, []);
-
-  // Handle authentication
-  async function handleAuth(e) {
-    if (e.key !== "Enter") return;
-
-    setAuthLoading(true);
-
-    const res = await fetch("/api/auth", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ encryptkey: e.target.value }),
-    });
-
-    const data = await res.json();
-    setAuthLoading(false);
-
-    if (data.ok) {
-      toast.success("Authenticated", { duration: 2000 });
-      setShowAuthModal(false);
-      setShowAddBlogModal(true);
-    } else {
-      toast.error("Invalid encryption key", { duration: 2000 });
-    }
-  }
+// Built once and served as static HTML; publishing a post refreshes it.
+const BlogsPage = async () => {
+  const posts = await prisma.blog.findMany({ orderBy: [{ created_at: "desc" }, { id: "desc" }] });
 
   return (
-    <div className="min-h-screen max-w-3xl mx-auto px-4">
-      {/* Header */}
-      <div className="flex justify-between items-center mt-24 mb-8">
-        <h1 className="text-3xl font-medium">All Blogs</h1>
-        <Button onClick={() => setShowAuthModal(true)}>
-          Add <Plus size={14} />
-        </Button>
-      </div>
+    <div className="min-h-screen max-w-3xl mx-auto px-4 pt-32 pb-24">
+      <header className="rise flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-5xl font-serif">Blogs</h1>
+          <p className="mt-4 text-lg text-black/60 dark:text-white/60">Notes on AI, software and building things.</p>
+        </div>
+        <Link
+          href="/blogs/new"
+          prefetch={false}
+          className="inline-flex items-center gap-2 rounded-full border border-black/20 dark:border-white/20 px-4 py-2 text-sm hover:border-black dark:hover:border-white transition-colors"
+        >
+          <PenLine className="size-4" />
+          Write
+        </Link>
+      </header>
 
-      {/* Blog list */}
-      {loading && (
-        <p className="text-center text-sm text-neutral-500">Loading blogs...</p>
-      )}
+      {posts.length === 0 && <p className="mt-16 text-black/60 dark:text-white/60">No posts yet.</p>}
 
-      {error && <p className="text-center text-sm text-red-500">{error}</p>}
-
-      {!loading && !error && blogs.length === 0 && (
-        <p className="text-center text-sm text-neutral-500">No blogs yet</p>
-      )}
-
-      {!loading &&
-        !error &&
-        blogs.map((blog) => (
-          <article
-            key={blog.id}
-            className="relative border rounded-xl p-6 mb-6"
-          >
-            <h2 className="text-xl font-medium mb-2">{blog.title}</h2>
-            <p className="text-sm text-neutral-600">{blog.description}</p>
+      <div className="mt-12 space-y-6">
+        {posts.map((post) => (
+          <article key={post.id} className="reveal">
+            <div className="spotlight group relative rounded-2xl border border-black/20 dark:border-white/20 p-5 md:p-8 hover:border-black dark:hover:border-white hover:-translate-y-1 transition-all duration-300">
+              <BlogMeta post={post} />
+              <h2 className="mt-3 text-2xl md:text-3xl font-bold text-balance">
+                <Link href={`/blogs/${post.slug}`} className="after:absolute after:inset-0 after:z-10">
+                  {post.title}
+                </Link>
+              </h2>
+              <p className="mt-3 text-black/70 dark:text-white/70 leading-relaxed">{post.description}</p>
+              <div className="mt-5 flex items-center justify-between gap-4">
+                <Tags tags={post.tags} />
+                <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" />
+              </div>
+            </div>
           </article>
         ))}
-
-      {/* AUTH MODAL */}
-      {showAuthModal && (
-        <div
-          className="fixed inset-0 z-50 backdrop-blur-md flex items-center justify-center"
-          onClick={() => setShowAuthModal(false)}
-        >
-          <div
-            className="border rounded-lg p-4 flex gap-3 items-center bg-white dark:bg-black"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {authLoading ? (
-              <span className="text-sm animate-pulse">Authenticating...</span>
-            ) : (
-              <input
-                placeholder="Enter encryption key"
-                onKeyDown={handleAuth}
-                className="text-sm outline-none"
-              />
-            )}
-            <button onClick={() => setShowAuthModal(false)}>
-              <X size={16} />
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* ADD BLOG MODAL */}
-      {showAddBlogModal && (
-        <div
-          className="fixed inset-0 z-50 backdrop-blur-md flex items-center justify-center"
-          onClick={() => setShowAddBlogModal(false)}
-        >
-          <div
-            className="relative bg-white dark:bg-black border rounded-xl p-6 w-full max-w-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Close button */}
-            <button
-              className="absolute top-3 right-3"
-              onClick={() => setShowAddBlogModal(false)}
-            >
-              <X size={16} />
-            </button>
-
-            {/* AddBlog component */}
-            <AddBlog setBlogState={setShowAddBlogModal} />
-          </div>
-        </div>
-      )}
+      </div>
     </div>
   );
-}
+};
+
+export default BlogsPage;

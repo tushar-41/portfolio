@@ -1,50 +1,28 @@
-"use client";
-import React, { createContext, useContext, useEffect, useState } from "react";
+// The theme lives on <html class="dark">, not in React state. That lets every
+// page be server-rendered: this script picks the theme before first paint.
+const script = `try{var t=localStorage.getItem("theme");var d=t===null?matchMedia("(prefers-color-scheme: dark)").matches:t==="true";document.documentElement.classList.toggle("dark",d)}catch(e){}`;
 
-const DarkModeContext = createContext();
+export const ThemeScript = () => (
+  <script dangerouslySetInnerHTML={{ __html: script }} />
+);
 
-export const useDarkMode = () => useContext(DarkModeContext);
-
-const DarkModeProvider = ({ children }) => {
-  const [dark, setDark] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-
-    if (storedTheme !== null) {
-      const isDark = storedTheme === "true";
-      setDark(isDark);
-      document.documentElement.classList.toggle("dark", isDark);
-    } else {
-      const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)"
-      ).matches;
-
-      setDark(prefersDark);
-      document.documentElement.classList.toggle("dark", prefersDark);
-      localStorage.setItem("theme", prefersDark);
-    }
-
-    setMounted(true);
-  }, []);
-
-  const toggleDarkMode = () => {
-    setDark((prev) => {
-      const next = !prev;
-      document.documentElement.classList.toggle("dark", next);
-      localStorage.setItem("theme", next);
-      return next;
-    });
+// Flips the theme, revealing it as a circle growing from (x, y) if supported.
+export function toggleDarkMode(x, y) {
+  const root = document.documentElement;
+  const flip = () => {
+    const dark = root.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", String(dark));
+    } catch {}
   };
 
-  if (!mounted) return null; //avoids hydration mismatch
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || calm) return flip();
 
-  return (
-    <DarkModeContext.Provider value={{ dark, toggleDarkMode }}>
-      {children}
-    </DarkModeContext.Provider>
-  );
-};
-
-export default DarkModeProvider;
+  root.style.setProperty("--reveal-x", `${x}px`);
+  root.style.setProperty("--reveal-y", `${y}px`);
+  root.classList.add("theme-reveal");
+  document
+    .startViewTransition(flip)
+    .finished.finally(() => root.classList.remove("theme-reveal"));
+}

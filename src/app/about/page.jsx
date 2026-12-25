@@ -1,35 +1,17 @@
-"use client";
-
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { Code2, Sparkles, Heart, Rocket } from "lucide-react";
 
+export const metadata = {
+  title: "About",
+  description: "How Tushar Kumar went from a first Hello World to full-stack development.",
+};
+
 const AboutPage = () => {
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (containerRef.current) {
-        const container = containerRef.current;
-        const scrollTop = window.scrollY;
-        const scrollHeight = container.scrollHeight - window.innerHeight;
-        const progress = Math.min((scrollTop / scrollHeight) * 100, 100);
-        setScrollProgress(progress);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <div
-      ref={containerRef}
-      className="min-h-screen bg-white dark:bg-black text-black dark:text-white"
-    >
+    <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
       {/* Hero Section */}
       <div className="max-w-4xl mx-auto px-6 pt-32 pb-20">
-        <div className="space-y-6">
+        <div className="rise space-y-6">
           <div className="flex items-center gap-3">
             <h1 className="text-5xl font-bold">About Me</h1>
           </div>
@@ -44,10 +26,7 @@ const AboutPage = () => {
       <div className="max-w-4xl mx-auto px-6 pb-32 relative">
         {/* Vertical Line */}
         <div className="absolute left-14 top-10 bottom-0 w-px bg-black/10 dark:bg-white/10">
-          <div
-            className="w-full bg-black dark:bg-white transition-all duration-300 ease-out"
-            style={{ height: `${scrollProgress}%` }}
-          />
+          <div className="timeline-fill h-full w-full origin-top bg-black dark:bg-white" />
         </div>
 
         {/* Timeline Content */}
@@ -182,7 +161,7 @@ const AboutPage = () => {
 
       {/* Footer Section */}
       <div className="max-w-4xl mx-auto px-6 pb-32">
-        <div className="bg-gradient-to-br from-transparent via-black/5 to-transparent dark:from-transparent dark:via-white/5 dark:to-transparent border border-black/20 dark:border-white/20 rounded-2xl p-8 text-center backdrop-blur-sm">
+        <div className="bg-gradient-to-br from-transparent via-black/5 to-transparent dark:from-transparent dark:via-white/5 dark:to-transparent border border-black/20 dark:border-white/20 rounded-2xl p-8 text-center">
           <Heart className="size-8 mx-auto mb-4 text-black dark:text-white" />
           <h3 className="text-2xl font-bold text-black dark:text-white mb-2">
             Let's Build Something Together
@@ -213,7 +192,7 @@ const TimelineItem = ({ icon, title, date, content }) => {
       </div>
 
       {/* Content */}
-      <div className="space-y-2">
+      <div className="reveal space-y-2">
         <div className="flex items-baseline gap-4 flex-wrap">
           <h2 className="text-2xl font-bold text-black dark:text-white">
             {title}

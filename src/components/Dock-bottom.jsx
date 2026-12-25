@@ -9,22 +9,22 @@ export function DockDemo() {
     <div className="relative">
       <Dock iconMagnification={60} iconDistance={100}>
         <DockIcon className="bg-black/10 dark:bg-white/10">
-          <Link href={"https://github.com/tushar-41"}>
+          <Link href={"https://github.com/tushar-41"} aria-label="GitHub" target="_blank" rel="noopener noreferrer">
             <Icons.gitHub className="size-full" />
           </Link>
         </DockIcon>
         <DockIcon className="bg-black/10 dark:bg-white/10">
-          <Link href={"https://leetcode.com/u/tushar_46"}>
+          <Link href={"https://leetcode.com/u/tushar_46"} aria-label="LeetCode" target="_blank" rel="noopener noreferrer">
             <Icons.leetcode className="size-full" />
           </Link>
         </DockIcon>
         <DockIcon className="bg-black/10 dark:bg-white/10">
-          <Link href={`https://x.com/intent/follow?screen_name=Tushar__46`}>
+          <Link href={`https://x.com/intent/follow?screen_name=Tushar__46`} aria-label="X" target="_blank" rel="noopener noreferrer">
             <Icons.x className="size-full" />
           </Link>
         </DockIcon>
         <DockIcon className="bg-black/10 dark:bg-white/10">
-          <Link href={`https://linkedin.com/in/tushar46/`}>
+          <Link href={`https://linkedin.com/in/tushar46/`} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
             <Icons.linkedin className="size-full" />
           </Link>
         </DockIcon>

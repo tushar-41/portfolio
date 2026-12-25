@@ -9,14 +9,18 @@ datasource db {
 
 model Blog{
   id               Int       @id @default(autoincrement())
+  slug             String    @unique
   title            String
   description      String
-  maxLength        Int?
-  content          String
+  content          String    // Markdown
+  tags             String[]  @default([])
   created_at       DateTime  @default(now())
+  updated_at       DateTime  @default(now()) @updatedAt
 }
 
 model Message{
   id              Int       @id @default(autoincrement())
+  email           String
   message         String
+  created_at      DateTime  @default(now())
 }

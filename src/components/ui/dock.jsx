@@ -1,120 +1,48 @@
 "use client";
 import React, { useRef } from "react";
-import { cva } from "class-variance-authority";
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
-const DEFAULT_SIZE = 40;
-const DEFAULT_MAGNIFICATION = 60;
-const DEFAULT_DISTANCE = 140;
-const DEFAULT_DISABLEMAGNIFICATION = false;
-
-const dockVariants = cva(
-  "supports-backdrop-blur:bg-white/10 supports-backdrop-blur:dark:bg-black/10 mx-auto mt-8 flex h-[58px] w-[300px] items-center justify-center gap-8 rounded-2xl border p-2 backdrop-blur-md border-gray-400 dark:border-neutral-700"
-);
-
-const Dock = React.forwardRef(
-  (
-    {
-      className,
-      children,
-      iconSize = DEFAULT_SIZE,
-      iconMagnification = DEFAULT_MAGNIFICATION,
-      disableMagnification = DEFAULT_DISABLEMAGNIFICATION,
-      iconDistance = DEFAULT_DISTANCE,
-      direction = "middle",
-      ...props
-    },
-    ref
-  ) => {
-    const mouseX = useMotionValue(Infinity);
-
-    const renderChildren = () => {
-      return React.Children.map(children, (child) => {
-        if (React.isValidElement(child) && child.type === DockIcon) {
-          return React.cloneElement(child, {
-            ...child.props,
-            mouseX: mouseX,
-            size: iconSize,
-            magnification: iconMagnification,
-            disableMagnification: disableMagnification,
-            distance: iconDistance,
-          });
-        }
-        return child;
-      });
-    };
-
-    return (
-      <motion.div
-        ref={ref}
-        onMouseMove={(e) => mouseX.set(e.pageX)}
-        onMouseLeave={() => mouseX.set(Infinity)}
-        {...props}
-        className={cn(dockVariants({ className }), {
-          "items-start": direction === "top",
-          "items-center": direction === "middle",
-          "items-end": direction === "bottom",
-        })}
-      >
-        {renderChildren()}
-      </motion.div>
-    );
-  }
-);
-
-Dock.displayName = "Dock";
-
-const DockIcon = ({
-  size = DEFAULT_SIZE,
-  magnification = DEFAULT_MAGNIFICATION,
-  disableMagnification,
-  distance = DEFAULT_DISTANCE,
-  mouseX,
-  className,
-  children,
-  ...props
-}) => {
+// macOS-style magnification with plain CSS transitions. Sizes are written
+// straight to the DOM, so moving the pointer never re-renders React.
+const Dock = ({ className, children, iconSize = 40, iconMagnification = 60, iconDistance = 140 }) => {
   const ref = useRef(null);
-  const padding = Math.max(6, size * 0.2);
-  const defaultMouseX = useMotionValue(Infinity);
 
-  const distanceCalc = useTransform(mouseX ?? defaultMouseX, (val) => {
-    const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
-    return val - bounds.x - bounds.width / 2;
-  });
-
-  const targetSize = disableMagnification ? size : magnification;
-
-  const sizeTransform = useTransform(
-    distanceCalc,
-    [-distance, 0, distance],
-    [size, targetSize, size]
-  );
-
-  const scaleSize = useSpring(sizeTransform, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
+  const resize = (pointerX) => {
+    const icons = [...ref.current.children];
+    const sizes = icons.map((icon) => {
+      const box = icon.getBoundingClientRect();
+      const distance = Math.abs(pointerX - box.x - box.width / 2);
+      return iconSize + (iconMagnification - iconSize) * Math.max(0, 1 - distance / iconDistance);
+    });
+    icons.forEach((icon, i) => icon.style.setProperty("--size", `${sizes[i]}px`));
+  };
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      style={{ width: scaleSize, height: scaleSize, padding }}
+      onPointerMove={(e) => e.pointerType === "mouse" && resize(e.clientX)}
+      onPointerLeave={() => resize(Infinity)}
+      style={{ "--size": `${iconSize}px` }}
       className={cn(
-        "flex aspect-square cursor-pointer items-center justify-center rounded-full",
-        disableMagnification && "hover:bg-muted-foreground transition-colors",
-        className
+        "mx-auto mt-8 flex h-[58px] w-[300px] items-center justify-center gap-8 rounded-2xl border p-2 backdrop-blur-md border-gray-400 dark:border-neutral-700",
+        className,
       )}
-      {...props}
     >
-      <div>{children}</div>
-    </motion.div>
+      {children}
+    </div>
   );
 };
 
-DockIcon.displayName = "DockIcon";
+const DockIcon = ({ className, children }) => (
+  <div
+    className={cn(
+      "flex size-(--size) shrink-0 cursor-pointer items-center justify-center rounded-full p-2 transition-[width,height] duration-150 ease-out",
+      className,
+    )}
+  >
+    {children}
+  </div>
+);
 
-export { Dock, DockIcon, dockVariants };
+export { Dock, DockIcon };

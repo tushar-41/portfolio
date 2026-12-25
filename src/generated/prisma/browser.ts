@@ -22,3 +22,8 @@ export * from './enums.ts';
  * 
  */
 export type Blog = Prisma.BlogModel
+/**
+ * Model Message
+ * 
+ */
+export type Message = Prisma.MessageModel
